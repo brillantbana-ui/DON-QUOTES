@@ -1,332 +1,116 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DON quotes</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d"><meta name="description" content="DON QUOTES — quotes, stories, reels and a community for words that matter.">
+<title>DON QUOTES | Words that stay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#08090c;--panel:#15171d;--gold:#e6bd68;--text:#f5f2e9;--muted:#aaa;--line:#383838}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-body.light{--bg:#d49c18;--panel:#fff;--text:#171717;--muted:#666;--line:#ddd}
-header{position:sticky;top:0;z-index:9;background:var(--panel);border-bottom:1px solid var(--line);padding:15px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;letter-spacing:3px;color:var(--gold)}
-main{max-width:1200px;margin:auto;padding:18px}
-.hero{padding:35px 22px;border-radius:18px;background:linear-gradient(120deg,#38280d,#101116);border:1px solid #70552b}
-.hero h1{font-size:clamp(32px,6vw,58px);margin:14px 0}
-nav{display:flex;gap:6px;overflow-x:auto;padding:16px 0}
-button,input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:9px;padding:11px}
-button{background:#22232a;color:var(--text);cursor:pointer}
-button:hover{border-color:var(--gold);color:var(--gold)}
-.primary{background:var(--gold);color:#17120a;font-weight:bold}
-input,select,textarea{background:var(--bg);color:var(--text);width:100%}
-textarea{min-height:90px}
-.page{display:none}.page.active{display:block}
-.panel{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:13px;margin:12px 0}
-h2{color:var(--gold)}
-.stats,.grid{display:grid;gap:12px}
-.stats{grid-template-columns:repeat(4,1fr);margin:17px 0}
-.stat{background:var(--panel);padding:15px;border:1px solid var(--line);border-radius:12px}
-.stat b{display:block;color:var(--gold);font-size:25px}
-.grid{grid-template-columns:repeat(3,1fr)}
-.quote-card{min-height:240px;padding:17px;border-radius:13px;background-size:cover;background-position:center;position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border:1px solid #70552b}
-.quote-card:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000e,#0005)}
-.quote-card>*{position:relative}
-.quote-card small{color:#f2d48c}
-.quote-card .quote{font:22px/1.5 Georgia;color:white}
-.actions,.chips{display:flex;flex-wrap:wrap;gap:6px}
-.actions button{font-size:12px;padding:7px}
-label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-canvas{width:100%;border-radius:12px}
-.small{font-size:12px;color:var(--muted)}
-@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.grid,.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
-</style>
-</head>
+:root{--bg:#09090d;--panel:#14141b;--panel2:#1e1e27;--text:#f7f3ec;--muted:#a8a2a0;--line:#302d34;--gold:#d8b36a;--gold2:#f1d79d;--shadow:0 18px 60px #0008;--red:#ff6179}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}body.light{--bg:#f5f1e9;--panel:#fff;--panel2:#eee9df;--text:#201d19;--muted:#746e66;--line:#ded7ca;--gold:#a7792e;--gold2:#80591e;--shadow:0 15px 45px #392b171c}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.top{position:sticky;top:0;z-index:30;background:#09090de8;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}body.light .top{background:#f5f1e9e8}.nav{max-width:1350px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 20px}.logo{font-size:20px;letter-spacing:3px;font-weight:900;color:var(--gold2);white-space:nowrap}.logo small{display:block;font-size:8px;letter-spacing:4px;color:var(--muted)}.links{display:flex;gap:3px;flex:1;overflow:auto}.links button,.plain{border:0;background:transparent;color:var(--muted);padding:10px 12px;border-radius:10px;white-space:nowrap}.links button.active,.links button:hover,.plain:hover{background:var(--panel2);color:var(--text)}.right{display:flex;gap:8px;align-items:center}.btn{border:0;border-radius:11px;padding:11px 15px;background:var(--gold);color:#18130a;font-weight:800}.btn.alt{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.wrap{max-width:1350px;margin:auto;padding:22px 20px 70px}.page{display:none}.page.active{display:block}.hero{min-height:370px;border-radius:25px;display:flex;align-items:center;padding:clamp(25px,6vw,70px);background:linear-gradient(90deg,#050509ed,#05050982 58%,#05050920),url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=85") center/cover;box-shadow:var(--shadow)}.hero h1{font:800 clamp(43px,7vw,78px)/.98 "Playfair Display",serif;margin:17px 0}.hero p{max-width:570px;color:#e6e0d7;line-height:1.7}.eyebrow{color:var(--gold2);font-size:10px;font-weight:900;letter-spacing:4px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.outline{border:1px solid #ffffff75;background:#ffffff14;color:white;padding:11px 15px;border-radius:11px;font-weight:700}.head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:35px 0 15px}.head h2{font:700 30px "Playfair Display",serif;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:5px}.stories{display:flex;gap:13px;overflow:auto;padding:4px 0 12px}.story{flex:0 0 82px;text-align:center;border:0;background:transparent;color:var(--text);font-size:11px}.story img{width:68px;height:68px;border-radius:50%;padding:3px;object-fit:cover;border:2px solid var(--gold);display:block;margin:0 auto 7px}.story.add img{border-style:dashed}.searchbar{display:flex;gap:9px;margin:20px 0 12px}.field{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:12px 14px;border-radius:11px;width:100%;outline:none}.field:focus{border-color:var(--gold)}.chips{display:flex;gap:7px;overflow:auto;padding:5px 0 14px}.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 12px;border-radius:99px;white-space:nowrap;font-size:11px}.chip.active{background:var(--gold);color:#18130a;border-color:var(--gold);font-weight:800}.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.post{border:1px solid var(--line);background:var(--panel);border-radius:17px;overflow:hidden;box-shadow:var(--shadow)}.visual{height:370px;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;text-align:center;background:#222 center/cover no-repeat;overflow:hidden}.visual:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0002,#0005 45%,#000b);z-index:-1}.visual .words{padding:25px;width:100%;color:#fff;font:700 clamp(25px,2.5vw,35px)/1.25 "Cormorant Garamond",serif;text-shadow:0 3px 18px #000;max-width:95%;overflow-wrap:anywhere}.visual .tag{position:absolute;top:15px;left:15px;font-size:9px;letter-spacing:2px;color:#ffe0a0;font-weight:900}.visual .by{position:absolute;bottom:15px;font-size:10px;letter-spacing:2px;color:#f5e8d1}.postmeta{padding:12px 14px}.posttop{display:flex;align-items:center;gap:9px}.avatar{width:34px;height:34px;object-fit:cover;border-radius:50%;background:var(--panel2)}.posttop b{font-size:12px}.posttop small{display:block;color:var(--muted);font-size:10px}.posttools{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.posttools button{border:0;background:transparent;color:var(--muted);padding:6px 7px}.posttools button.on{color:var(--red)}.posttools .righttools{display:flex;gap:4px}.reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.reel{height:440px;border-radius:16px;overflow:hidden;position:relative;background:#1c1c24 center/cover;display:flex;align-items:end;padding:16px;color:white}.reel:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000d,transparent 70%)}.reel>*{position:relative;z-index:1}.reel .reeltext{font:700 26px/1.2 "Playfair Display";text-shadow:0 2px 10px #000}.reel .play{position:absolute;top:15px;right:15px;font-size:23px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px}.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.person{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.person:last-child{border:0}.person .grow{flex:1}.person small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.follow{border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:9px;padding:8px 11px;font-size:11px;font-weight:800}.follow.on{background:var(--gold);color:#17130c}.chatlayout{display:grid;grid-template-columns:260px 1fr;gap:13px;min-height:510px}.rooms,.chatbox{background:var(--panel);border:1px solid var(--line);border-radius:16px}.room{padding:12px;border-radius:10px;color:var(--muted);cursor:pointer;font-size:13px}.room.active,.room:hover{background:var(--panel2);color:var(--text)}.chatbox{display:flex;flex-direction:column}.messages{padding:16px;flex:1;max-height:430px;overflow:auto}.bubble{background:var(--panel2);padding:10px 13px;border-radius:14px;margin:8px 0;max-width:78%;font-size:13px;line-height:1.5}.bubble.mine{margin-left:auto;background:#72552a;color:white}.bubble small{display:block;font-size:9px;opacity:.65;margin-top:4px}.compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}.compose input{flex:1}.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.modal{display:none;position:fixed;inset:0;background:#000c;z-index:50;place-items:center;padding:15px}.modal.show{display:grid}.modalbox{width:min(540px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h3{font:700 25px "Playfair Display"}.label{font-size:11px;color:var(--muted);font-weight:800;display:block;margin-top:9px}.notice{font-size:11px;color:var(--muted);line-height:1.6}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:80;background:var(--gold);color:#16120b;padding:12px 17px;border-radius:10px;font-weight:800;display:none}.footer{border-top:1px solid var(--line);padding:25px 0;margin-top:45px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:950px){.feed{grid-template-columns:repeat(2,minmax(0,1fr))}.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{flex-wrap:wrap}.links{order:3;flex-basis:100%}}
+@media(max-width:620px){.wrap{padding:14px 12px 50px}.hero{min-height:400px;padding:24px}.hero h1{font-size:48px}.feed{grid-template-columns:1fr}.visual{height:410px}.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.reel{height:330px}.chatlayout,.cols{grid-template-columns:1fr}.rooms{display:flex;overflow:auto}.room{white-space:nowrap}.nav{padding:10px 12px}.logo{flex:1}.right{margin-left:auto}}
+</style></head>
 <body>
-<header>
-<div class="logo">M DON B<br><small>VMAXIMUM • ULTIMATE EMPIRE</small></div>
-<button onclick="toggleTheme()">◐ THEME</button>
-</header>
-<main>
-<section class="hero">
-<small style="color:var(--gold);letter-spacing:4px">THE NEXT LEVEL OF QUOTES</small>
-<h1>THINK BIG.<br>MOVE SILENTLY.<br>BUILD LEGACY.</h1>
-<p>Discover powerful words. Create your own story. Build your empire.</p>
-<button class="primary" onclick="openPage('explore')">EXPLORE NOW</button>
-<button onclick="openPage('studio')">CREATE POSTER</button>
-</section>
-
-<div class="stats">
-<div class="stat"><b id="countQuotes">0</b>Quotes</div>
-<div class="stat"><b id="countSaved">0</b>Favorites</div>
-<div class="stat"><b id="countPosts">0</b>Posts</div>
-<div class="stat"><b id="countViews">0</b>Views</div>
-</div>
-
-<nav>
-<button onclick="openPage('home')">Home</button>
-<button onclick="openPage('explore')">Explore</button>
-<button onclick="openPage('saved')">Favorites</button>
-<button onclick="openPage('collections')">Collections</button>
-<button onclick="openPage('notes')">Notes</button>
-<button onclick="openPage('studio')">Image Studio</button>
-<button onclick="openPage('create')">Create</button>
-<button onclick="openPage('feed')">Social Feed</button>
-<button onclick="openPage('battle')">Battle</button>
-<button onclick="openPage('challenge')">Challenges</button>
-<button onclick="openPage('profile')">Profile</button>
-<button onclick="openPage('settings')">Settings</button>
-</nav>
-
-<section id="home" class="page active">
-<h2>QUOTE OF THE DAY</h2>
-<div class="panel">
-<small id="dailyCat"></small>
-<h2 id="dailyText" style="color:var(--text);font:27px/1.5 Georgia"></h2>
-<button class="primary" onclick="saveDaily()">♡ SAVE</button>
-<button onclick="copyDaily()">COPY</button>
-<button onclick="posterDaily()">MAKE POSTER</button>
-</div>
-<h2>EXPLORE CATEGORIES</h2>
-<div id="homeCategories" class="chips"></div>
-<h2>RECENTLY VIEWED</h2>
-<div id="recentGrid" class="grid"></div>
-</section>
-
-<section id="explore" class="page">
-<h2>QUOTE LIBRARY</h2>
-<input id="search" placeholder="Search quotes, topics or words..." oninput="renderQuotes()">
-<select id="filter" onchange="renderQuotes()"></select>
-<div id="quoteGrid" class="grid" style="margin-top:15px"></div>
-<button onclick="loadMore()">LOAD MORE</button>
-</section>
-
-<section id="saved" class="page">
-<h2>MY FAVORITES</h2>
-<div id="savedGrid" class="grid"></div>
-</section>
-
-<section id="collections" class="page">
-<h2>MY COLLECTIONS</h2>
-<div class="panel">
-<input id="collectionName" placeholder="Collection name">
-<button class="primary" onclick="addCollection()">CREATE COLLECTION</button>
-</div>
-<div id="collectionGrid"></div>
-</section>
-
-<section id="notes" class="page">
-<h2>PERSONAL NOTES</h2>
-<div class="panel">
-<label>Write your note</label>
-<textarea id="noteText" placeholder="Write your thoughts..."></textarea>
-<button class="primary" onclick="addNote()">SAVE NOTE</button>
-</div>
-<div id="noteList"></div>
-</section>
-
-<section id="studio" class="page">
-<h2>ULTIMATE IMAGE STUDIO</h2>
-<div class="two">
-<div class="panel">
-<canvas id="poster" width="1080" height="1080"></canvas>
-<button class="primary" onclick="downloadPoster()">DOWNLOAD PNG</button>
-<button onclick="sharePoster()">SHARE IMAGE</button>
-</div>
-<div class="panel">
-<label>Quote text</label>
-<textarea id="posterText" oninput="drawPoster()"></textarea>
-<label>Text color</label>
-<input id="posterColor" type="color" value="#f2d48c" oninput="drawPoster()">
-<label>Font size</label>
-<input id="posterSize" type="range" min="30" max="85" value="55" oninput="drawPoster()">
-<label>Background shade</label>
-<input id="posterShade" type="range" min="10" max="90" value="60" oninput="drawPoster()">
-<label>Background image</label>
-<input type="file" accept="image/*" onchange="uploadBackground(event)">
-<label>Template</label>
-<select id="posterTemplate" onchange="drawPoster()">
-<option value="gold">Black Gold</option>
-<option value="blue">Midnight Blue</option>
-<option value="red">Royal Red</option>
-<option value="green">Emerald</option>
-</select>
-<label>Signature</label>
-<input id="posterSignature" value="M DON B" oninput="drawPoster()">
-</div>
-</div>
-</section>
-
-<section id="create" class="page">
-<h2>CREATE YOUR QUOTE</h2>
-<div class="panel">
-<label>Your quote</label>
-<textarea id="newQuote" placeholder="Write something powerful..."></textarea>
-<label>Category</label>
-<select id="newCategory"></select>
-<button class="primary" onclick="createQuote()">PUBLISH MY QUOTE</button>
-</div>
-<div id="myQuotes"></div>
-</section>
-
-<section id="feed" class="page">
-<h2>COMMUNITY FEED</h2>
-<div class="panel">
-<textarea id="feedText" placeholder="Share your thoughts or quote..."></textarea>
-<button class="primary" onclick="publishPost()">PUBLISH</button>
-</div>
-<div id="feedList"></div>
-<p class="small">Local demo: posts are visible only in this browser.</p>
-</section>
-
-<section id="battle" class="page">
-<h2>QUOTE BATTLE</h2>
-<div class="two">
-<div class="panel"><h3>FIGHTER A</h3><p id="fighterA"></p><button class="primary" onclick="castVote(0)">VOTE A</button><p id="votesA"></p></div>
-<div class="panel"><h3>FIGHTER B</h3><p id="fighterB"></p><button class="primary" onclick="castVote(1)">VOTE B</button><p id="votesB"></p></div>
-</div>
-<button onclick="newBattle()">NEW BATTLE</button>
-</section>
-
-<section id="challenge" class="page">
-<h2>DAILY CHALLENGE</h2>
-<div class="panel">
-<h3 id="challengeTitle"></h3>
-<p id="challengeText"></p>
-<button class="primary" onclick="completeChallenge()">COMPLETE CHALLENGE</button>
-<p id="challengeStatus"></p>
-</div>
-</section>
-
-<section id="profile" class="page">
-<h2>MY PROFILE</h2>
-<div class="panel">
-<label>Display name</label><input id="profileNameInput" placeholder="Your name">
-<label>Bio</label><textarea id="profileBioInput"></textarea>
-<button class="primary" onclick="saveProfile()">SAVE PROFILE</button>
-<h3 id="profileDisplay">DON QUOTES MEMBER</h3>
-<p id="profileBioDisplay"></p>
-</div>
-</section>
-
-<section id="settings" class="page">
-<h2>SETTINGS & BACKUP</h2>
-<div class="panel">
-<button class="primary" onclick="exportBackup()">EXPORT BACKUP</button>
-<label>Restore backup</label><input id="backupFile" type="file" accept=".json">
-<button onclick="restoreBackup()">RESTORE BACKUP</button>
-</div>
-<div class="panel">
-<label>Language preference</label>
-<select id="language" onchange="saveLanguage(this.value)">
-<option value="en">English</option>
-<option value="rw">Kinyarwanda</option>
-<option value="fr">French</option>
-</select>
-<p class="small">This setting saves your preference. Full translation of all content is a separate upgrade.</p>
-</div>
-<div class="panel">
-<button onclick="resetApp()">RESET ALL VMAXIMUM DATA</button>
-<p class="small">Export your backup before resetting.</p>
-</div>
-</section>
+<header class="top"><nav class="nav"><div class="logo">DON QUOTES<small>WORDS THAT STAY</small></div>
+<div class="links"><button class="active" data-page="home" data-i18n="home">Home</button><button data-page="explore" data-i18n="explore">Explore</button><button data-page="reels">Reels</button><button data-page="stories">Stories</button><button data-page="chat">Chat place</button><button data-page="inbox">Messages</button><button data-page="following">Following</button><button data-page="profile">Profile</button></div>
+<div class="right"><select id="lang" class="field" style="width:75px;padding:8px"><option value="en">EN</option><option value="rw">KIN</option><option value="sw">KIS</option><option value="fr">FR</option><option value="es">ES</option></select><button class="plain" id="theme">☼</button><button class="btn" id="loginBtn">Log in</button></div></nav></header>
+<main class="wrap">
+<section id="home" class="page active"><div class="hero"><div><div class="eyebrow">WORDS • STORIES • COMMUNITY</div><h1>Words that<br>stay forever.</h1><p>Find a quote for every feeling. Share your thoughts, create quote posts, watch short quote reels and connect with a community that understands the power of words.</p><div class="actions"><button class="btn" onclick="go('explore')">Explore quotes ↗</button><button class="outline" onclick="openCreate('post')">Create a post +</button></div></div></div>
+<div class="head"><div><h2>Stories</h2><div class="sub">Quick thoughts from the community</div></div><button class="btn alt" onclick="openCreate('story')">＋ Add story</button></div><div class="stories" id="storyStrip"></div>
+<div class="head"><div><h2>For your mood</h2><div class="sub">Fresh quote posts, each with a matching photo</div></div><button class="plain" onclick="go('explore')">See all →</button></div><div id="homeFeed" class="feed"></div></section>
+<section id="explore" class="page"><div class="head"><div><h2>Explore quotes</h2><div class="sub">Search thousands of thoughts and ideas.</div></div><span class="notice" id="count"></span></div><div class="searchbar"><input class="field" id="search" placeholder="Search quote, feeling or category..."><button class="btn" onclick="renderExplore()">Search</button></div><div class="chips" id="chips"></div><div id="exploreFeed" class="feed"></div></section>
+<section id="reels" class="page"><div class="head"><div><h2>Quote reels</h2><div class="sub">Short vertical quote videos. Scroll and discover.</div></div><button class="btn" onclick="openCreate('reel')">＋ Upload reel</button></div><div class="notice" style="margin-bottom:12px">Add your own MP4 video URL when posting. Uploaded files need a storage service to be available to all users.</div><div id="reelGrid" class="reels"></div></section>
+<section id="stories" class="page"><div class="head"><div><h2>Stories</h2><div class="sub">Short-lived thoughts and daily inspiration.</div></div><button class="btn" onclick="openCreate('story')">＋ Add story</button></div><div id="storiesGrid" class="feed"></div></section>
+<section id="chat" class="page"><div class="head"><div><h2>Chat place</h2><div class="sub">Community rooms for conversations.</div></div></div><div class="panel" style="margin-bottom:13px"><b>Community lounge</b><p class="notice">Demo chat is stored in this browser. Real-time messages between different users need a connected backend.</p></div><div class="chatlayout"><aside class="rooms"><div class="room active" data-room="General"># General</div><div class="room" data-room="Love & life">♡ Love & life</div><div class="room" data-room="Motivation">✦ Motivation</div><div class="room" data-room="Daily thoughts">☼ Daily thoughts</div></aside><div class="chatbox"><div class="panel" style="border:0;border-bottom:1px solid var(--line);border-radius:0"><b id="roomName"># General</b></div><div class="messages" id="chatMessages"></div><form class="compose" id="chatForm"><input class="field" id="chatInput" placeholder="Write a message..." maxlength="500" required><button class="btn">Send</button></form></div></div></section>
+<section id="inbox" class="page"><div class="head"><div><h2>Messages</h2><div class="sub">Your inbox and conversations.</div></div></div><div class="cols"><div class="panel"><h3>Inbox</h3><div id="inboxList"></div></div><div class="panel"><h3>Message centre</h3><p class="notice">Choose a creator to start a local demo conversation. Private cross-account messages require authentication and a database.</p><div id="dmThread"></div><form id="dmForm"><input class="field" id="dmInput" placeholder="Write a message..."><button class="btn">Send message</button></form></div></div></section>
+<section id="following" class="page"><div class="head"><div><h2>Following</h2><div class="sub">Discover creators and follow their work.</div></div></div><div class="cols"><div class="panel"><h3>Discover people</h3><div id="people"></div></div><div class="panel"><h3>People you follow</h3><div id="myFollowing"></div></div></div></section>
+<section id="profile" class="page"><div class="head"><div><h2>Your account</h2><div class="sub">Your profile, posts and activity.</div></div></div><div class="cols"><div class="panel"><div style="display:flex;gap:13px;align-items:center"><img class="avatar" id="myAvatar" style="width:65px;height:65px" src="https://i.pravatar.cc/100?img=12"><div><h3 id="myName">Guest DON</h3><span class="notice" id="accountState">Guest profile</span></div></div><label class="label">Display name</label><input class="field" id="name"><label class="label">Profile photo URL</label><input class="field" id="avatarUrl"><button class="btn" onclick="saveProfile()">Save profile</button><hr style="border-color:var(--line);margin:20px 0"><button class="btn alt" onclick="openAuth('signup')">Create account / Sign up</button> <button class="btn alt" onclick="openAuth('login')">Log in</button></div><div class="panel"><h3>Your activity</h3><p>Posts: <b id="postN">0</b></p><p>Following: <b id="followN">0</b></p><p>Saved: <b id="saveN">0</b></p><p>Likes received (local demo): <b id="likeN">0</b></p><p class="notice">This standalone file stores demo account data only in this browser. Secure accounts for every person need server-side authentication.</p></div></div></section>
+<footer class="footer"><b style="letter-spacing:3px;color:var(--gold2)">DON QUOTES</b><span>Quotes • Stories • Reels • Community · © 2026</span></footer>
 </main>
-
+<div class="modal" id="createModal"><div class="modalbox"><div class="modalhead"><h3 id="createTitle">Create</h3><button class="plain" onclick="closeModal('createModal')">✕</button></div><form id="createForm"><label class="label">Your quote / caption</label><textarea class="field" id="createText" rows="3" maxlength="300" required></textarea><label class="label">Category</label><select class="field" id="createCat"></select><label class="label">Photo URL (optional)</label><input class="field" id="createPhoto" placeholder="Paste an image URL"><div id="videoField" style="display:none"><label class="label">MP4 video URL for reel</label><input class="field" id="createVideo" placeholder="https://.../video.mp4"></div><button class="btn" style="width:100%">Publish</button></form></div></div>
+<div class="modal" id="authModal"><div class="modalbox"><div class="modalhead"><h3 id="authTitle">Log in</h3><button class="plain" onclick="closeModal('authModal')">✕</button></div><form id="authForm"><label class="label">Username</label><input class="field" id="authName" required><label class="label">Email (demo only)</label><input class="field" id="authEmail" type="email" required><label class="label">Password (demo only; not securely stored)</label><input class="field" id="authPass" type="password" minlength="4" required><button class="btn" style="width:100%">Continue</button></form><p class="notice">Demo only. Do not use a real password here. Connect Supabase/Firebase before public launch.</p></div></div>
+<div class="modal" id="storyModal"><div class="modalbox"><button class="plain" style="float:right" onclick="closeModal('storyModal')">✕</button><div id="storyView"></div></div></div>
+<div class="toast" id="toast"></div>
 <script>
-"use strict";
-const categories=[
-"UN LOVE","UN GIRL","UN CHASE GIRLS","GIRLS CHEATING","NONCHALANT",
-"MONEY","PRAY","LONELINESS","DISCIPLINE","LUXURY","WISDOM",
-"SELF RESPECT","TRUST","BETRAYAL","HEARTBREAK","NO ATTACHMENT",
-"SELF LOVE","FAKE LOVE","LOYALTY","REVENGE","SUCCESS","WEALTH",
-"FOCUS","CONFIDENCE","SILENCE","LIFE","NEVER GIVE UP"
+const CATS=["All","Love","Heartbreak","Savage","Nonchalant","Success","Motivation","Faith","Prayer","Wisdom","Life","Discipline","Money","Mindset","Self respect","Healing","Friendship","Fake friends","Relationship","Confidence","Happiness","Patience","Growth","Dreams","Focus","Peace","Loyalty","Family","Time","Silence","Reality","Trust","Courage","Loneliness","Gratitude","Ambition","Forgiveness","Lessons","Hope","Strength","Boundaries"];
+const photoTerms={Love:["couple","rose","sunset","romantic"],Heartbreak:["rain","empty-road","storm","ocean"],Savage:["lion","city-night","tiger","dark"],Nonchalant:["ocean","minimal","mountain","architecture"],Success:["city","business","mountain","gold"],Motivation:["sunrise","runner","mountain","road"],Faith:["church","sky","sunrise","light"],Prayer:["sunrise","candle","sky","hands"],Wisdom:["books","forest","old-building","mountain"],Life:["landscape","street","journey","nature"],Discipline:["gym","running","desk","stairs"],Money:["finance","city","watch","business"],Mindset:["brain","mountain","abstract","sky"],"Self respect":["mirror","woman","mountain","portrait"],Healing:["flowers","ocean","forest","sunrise"],Friendship:["friends","hiking","coffee","people"],"Fake friends":["mask","empty-chair","city","shadow"],Relationship:["couple","hands","flowers","sunset"],Confidence:["portrait","lion","fashion","city"],Happiness:["flowers","beach","sunshine","smile"],Patience:["sea","tree","clouds","hourglass"],Growth:["plant","forest","sunrise","mountain"],Dreams:["stars","sky","city-night","universe"],Focus:["desk","books","architecture","work"],Peace:["lake","forest","mist","ocean"],Loyalty:["wolf","dog","friends","mountain"],Family:["home","family","hands","sunset"],Time:["clock","train","road","sunset"],Silence:["fog","forest","moon","ocean"],Reality:["city","street","mountain","window"],Trust:["bridge","hands","ocean","path"],Courage:["cliff","mountain","storm","lion"],Loneliness:["empty-road","rain","window","sea"],Gratitude:["flowers","sunrise","coffee","garden"],Ambition:["skyscraper","runner","mountain","city"],Forgiveness:["sunrise","ocean","flowers","bridge"],Lessons:["books","road","forest","rain"],Hope:["sunrise","stars","flowers","sky"],Strength:["mountain","lion","ocean","athlete"],Boundaries:["door","wall","mountain","fence"]};
+const starters=["Never forget","Learn to protect","Sometimes you must choose","Do not trade","Keep building","Let go of","Respect","Trust","Give yourself","Make room for","Your future needs","A strong heart can","Real growth begins when you","Choose","Be proud of","Stay close to"];
+const subjects=["your peace","your standards","your dreams","your own path","your energy","the people who show up","your boundaries","the quiet work","your self respect","the truth","your purpose","your healing","your progress","your time","your happiness","your faith"];
+const endings=["even when nobody notices.","before seeking approval.","because your life deserves better.","without explaining every move.","and let actions tell the story.","instead of chasing attention.","one honest step at a time.","because peace is priceless.","when the road feels uncertain.","without losing your kindness.","until your habits become proof.","and keep your heart clear."];
+const starterQuotes=[
+["You cannot make someone love you by loving them harder.","Love"],
+["Just because you have more boyfriends does not mean you are beautiful.","Savage"],
+["Cheap products attract more customers; know your value.","Wisdom"],
+["You can miss someone and still know they are not good for you.","Heartbreak"],
+["Discipline will carry you when motivation takes a day off.","Discipline"],
+["Pray, prepare, and keep moving. Faith is not an excuse to stand still.","Faith"],
+["Do not confuse attention with affection.","Relationship"],
+["A quiet life is a rich life when your peace is intact.","Peace"],
+["Let your progress make the noise your mouth does not need to make.","Success"],
+["God's timing is not late just because you are tired of waiting.","Prayer"],
+["A kind heart still needs strong boundaries.","Boundaries"],
+["Your habits are writing a story your dreams will have to live in.","Motivation"],
+["Some doors close because your future needs another entrance.","Wisdom"],
+["The strongest comeback begins with an honest decision.","Growth"],
+["You are allowed to outgrow places you once prayed to enter.","Growth"],
+["Do not announce every move; let the results introduce you.","Savage"],
+["A real friend makes honesty feel safe.","Friendship"],
+["Sometimes silence is the clearest answer you can give.","Silence"],
+["Money follows value more often than it follows wishes.","Money"],
+["Protect the version of you that worked hard to heal.","Healing"]
 ];
-const themes=[
-["Love should bring peace, not confusion.","Never beg someone to choose you.","Real love is proven through actions."],
-["Character lasts longer than beauty.","Respect is more attractive than empty promises.","Know your worth."],
-["Stop chasing what does not choose you.","Your purpose deserves your energy.","Let mutual effort decide."],
-["Betrayal reveals what words tried to hide.","Trust actions, not promises.","Protect your peace."],
-["Move in silence and let results speak.","Not every situation deserves a reaction.","Peace is power."],
-["Build skills before chasing status.","Spend with purpose and save with intention.","Money needs discipline."],
-["Pray with faith and work with patience.","Gratitude changes your perspective.","Keep believing."],
-["Use quiet seasons to build yourself.","Your own company deserves kindness.","Grow through the silence."],
-["Discipline works when motivation disappears.","Small habits build big futures.","Consistency is power."],
-["True luxury is peace, time and freedom.","Build a rich life, not just an image.","Choose quality."],
-["Listen carefully before you answer.","Choose wisdom over ego.","Think deeply."],
-["Never trade your dignity for acceptance.","Your worth is not decided by attention.","Respect yourself."],
-["Trust grows where actions stay consistent.","Believe patterns more than promises.","Honesty matters."],
-["Learn the lesson without becoming bitter.","Some endings protect your future.","Grow beyond betrayal."],
-["Healing is not a race.","You can miss someone and still move forward.","Your story continues."],
-["Care deeply, but keep your identity.","Do not force what should be mutual.","Release what steals your calm."],
-["Speak to yourself with kindness.","Celebrate progress.","Make your wellbeing a priority."],
-["Words mean little without action.","Choose truth.","Protect your energy."],
-["Loyalty is proven when life gets difficult.","Stand by your values.","Be consistent."],
-["The best response is building a better life.","Do not let anger choose your future.","Let growth answer."],
-["Success is built one disciplined day at a time.","Keep learning.","Be patient with the process."],
-["Wealth begins with wise decisions.","Build assets, not appearances.","Create useful skills."],
-["Protect your attention.","One clear goal beats a hundred distractions.","Focus on what matters."],
-["Confidence grows through promises kept to yourself.","You do not need everyone's approval.","Own your story."],
-["Silence can be wiser than a quick reply.","Observe more; react less.","Let your work speak."],
-["Life changes when your choices change.","Make time for what matters.","Every season teaches."],
-["Rest if you need to, but keep your direction.","One setback cannot define you.","Keep going."]
-];
-let quotes=[],custom=read("custom",[]),saved=read("saved",[]),collections=read("collections",[]),notes=read("notes",[]),posts=read("posts",[]),votes=read("votes",{}),recent=read("recent",[]),profile=read("profile",{name:"",bio:""}),uploaded=null,limit=36,battle=[];
-function read(k,d){try{return JSON.parse(localStorage.getItem("DONVM_"+k))??d}catch(e){return d}}
-function store(k,v){localStorage.setItem("DONVM_"+k,JSON.stringify(v))}
-categories.forEach((cat,i)=>{for(let n=0;n<30;n++)quotes.push({id:"q"+i+"_"+n,cat,text:themes[i][n%3]})});
-function all(){return [...quotes,...custom]}
-function get(id){return all().find(q=>q.id===id)}
+const quotes=[],seen=new Set();
+function addQ(text,cat){let key=text.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();if(seen.has(key))return;seen.add(key);let n=quotes.length,terms=photoTerms[cat]||["nature","landscape","sky","abstract"],term=terms[n%terms.length];quotes.push({id:n+1,text,cat,author:"DON",photo:`https://loremflickr.com/1000/1250/${encodeURIComponent(term)}?lock=donquote${n+1}`})}
+starterQuotes.forEach(x=>addQ(x[0],x[1]));
+for(let a=0;a<starters.length;a++)for(let b=0;b<subjects.length;b++)for(let c=0;c<endings.length;c++){let cat=CATS[(a*3+b*5+c)%(CATS.length-1)+1];addQ(`${starters[a]} ${subjects[b]} ${endings[c]}`,cat)}
+while(quotes.length<1250){let i=quotes.length;addQ(`Keep choosing a wiser direction, even when the next step is small and nobody sees it.`,CATS[i%(CATS.length-1)+1]);}
+const creators=[["Maya Writes","Love, healing and honest words",24],["Quiet Mind","Wisdom for everyday life",11],["King Focus","Discipline and ambition",52],["Grace Notes","Faith, hope and gratitude",47],["Leo Quotes","Life lessons, no noise",15],["Nia Soul","Soft heart, strong boundaries",32],["Daily Courage","Small steps, brave living",8],["Real Talk","Honest words about life",21]];
+let category="All",room="General",dmTarget="Maya Writes",mode="post";
+const $=id=>document.getElementById(id),load=(k,d)=>{try{return JSON.parse(localStorage.getItem("don3_"+k))??d}catch{return d}},save=(k,v)=>localStorage.setItem("don3_"+k,JSON.stringify(v));
+let posts=load("posts",[]),stories=load("stories",[]),reelPosts=load("reels",[]),likes=load("likes",[]),bookmarks=load("bookmarks",[]),follows=load("follows",[]),chats=load("chats",{}),dms=load("dms",{}),user=load("user",{name:"Guest DON",avatar:"https://i.pravatar.cc/100?img=12",logged:false});
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function imageFor(cat){let i=Math.max(0,categories.indexOf(cat));let ids=["photo-1516589178581-6cd7833ae3b2","photo-1534528741775-53994a69daeb","photo-1517841905240-472988babdf9","photo-1512316609839-ce289d3eba0a","photo-1500530855697-b586d89ba3ee","photo-1526304640581-d334cdbbf45e","photo-1516026672322-bc52d61a55d5","photo-1490730141103-6cac27aaab94","photo-1517836357463-d25dfeac3438"];return "https://images.unsplash.com/"+ids[i%ids.length]+"?auto=format&fit=crop&w=900&q=80"}
-function card(q){return `<article class="quote-card" style="background-image:url('${imageFor(q.cat)}')"><small>${esc(q.cat)}</small><div class="quote">${esc(q.text)}</div><div class="actions"><button onclick="toggleSaved('${q.id}')">${saved.includes(q.id)?"♥ SAVED":"♡ SAVE"}</button><button onclick="copyQuote('${q.id}')">COPY</button><button onclick="makePoster('${q.id}')">POSTER</button><button onclick="viewQuote('${q.id}')">VIEW</button></div></article>`}
-function openPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");if(id==="explore")renderQuotes();if(id==="saved")renderSaved();if(id==="collections")renderCollections();if(id==="notes")renderNotes();if(id==="feed")renderFeed();if(id==="create")renderMyQuotes();if(id==="profile")loadProfile();if(id==="settings")document.getElementById("language").value=read("language","en");window.scrollTo(0,0)}
-function toggleSaved(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[id,...saved];store("saved",saved);refresh();renderQuotes();renderSaved()}
-function copyQuote(id){let q=get(id);if(q)copy(q.text)}
-function copy(text){if(navigator.clipboard&&location.protocol!=="file:")navigator.clipboard.writeText(text).then(()=>alert("Copied!")).catch(()=>fallbackCopy(text));else fallbackCopy(text)}
-function fallbackCopy(text){let a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();alert("Copied!")}
-function renderQuotes(){let s=document.getElementById("search").value.toLowerCase(),c=document.getElementById("filter").value;let list=all().filter(q=>(!c||q.cat===c)&&(!s||(q.text+" "+q.cat).toLowerCase().includes(s)));document.getElementById("quoteGrid").innerHTML=list.slice(0,limit).map(card).join("")||"No quotes found."}
-function loadMore(){limit+=36;renderQuotes()}
-function renderSaved(){document.getElementById("savedGrid").innerHTML=saved.map(get).filter(Boolean).map(card).join("")||"No favorites yet."}
-function viewQuote(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,12);store("recent",recent);refresh();renderHome()}
-function addCollection(){let name=document.getElementById("collectionName").value.trim();if(!name)return alert("Enter a name");collections.push({name,ids:[]});store("collections",collections);document.getElementById("collectionName").value="";renderCollections()}
-function addToCollection(id){if(!collections.length)return alert("Create a collection first");let choice=prompt("Type collection name:\n"+collections.map(c=>c.name).join("\n"));let c=collections.find(x=>x.name.toLowerCase()===String(choice).toLowerCase());if(!c)return;if(!c.ids.includes(id))c.ids.push(id);store("collections",collections);alert("Quote added to collection")}
-function renderCollections(){document.getElementById("collectionGrid").innerHTML=collections.map((c,i)=>`<div class="panel"><h3>${esc(c.name)}</h3><p>${c.ids.length} quotes</p>${c.ids.map(get).filter(Boolean).map(q=>`<p>${esc(q.text)}</p>`).join("")}<button onclick="collections.splice(${i},1);store('collections',collections);renderCollections()">DELETE</button></div>`).join("")||"No collections yet."}
-function addNote(){let t=document.getElementById("noteText").value.trim();if(!t)return;notes.unshift({text:t,date:new Date().toLocaleDateString()});store("notes",notes);document.getElementById("noteText").value="";renderNotes()}
-function renderNotes(){document.getElementById("noteList").innerHTML=notes.map((n,i)=>`<div class="panel"><small>${esc(n.date)}</small><p>${esc(n.text)}</p><button onclick="notes.splice(${i},1);store('notes',notes);renderNotes()">DELETE</button></div>`).join("")||"No notes yet."}
-function createQuote(){let t=document.getElementById("newQuote").value.trim();if(!t)return alert("Write a quote first");custom.unshift({id:"mine"+Date.now(),cat:document.getElementById("newCategory").value,text:t});store("custom",custom);document.getElementById("newQuote").value="";renderMyQuotes();refresh()}
-function renderMyQuotes(){document.getElementById("myQuotes").innerHTML=custom.map(q=>`<div class="panel"><b>${esc(q.cat)}</b><p>${esc(q.text)}</p><button onclick="makePoster('${q.id}')">POSTER</button><button onclick="custom=custom.filter(x=>x.id!=='${q.id}');store('custom',custom);renderMyQuotes();refresh()">DELETE</button></div>`).join("")}
-function publishPost(){let t=document.getElementById("feedText").value.trim();if(!t)return alert("Write a post");posts.unshift({id:"post"+Date.now(),text:t,name:profile.name||"DON Member",likes:0,date:new Date().toLocaleDateString()});store("posts",posts);document.getElementById("feedText").value="";renderFeed();refresh()}
-function renderFeed(){document.getElementById("feedList").innerHTML=posts.map(p=>`<div class="panel"><small>${esc(p.name)} • ${esc(p.date)}</small><p>${esc(p.text)}</p><button onclick="likePost('${p.id}')">♥ ${p.likes}</button></div>`).join("")||"No posts yet."}
-function likePost(id){let p=posts.find(x=>x.id===id);if(p)p.likes++;store("posts",posts);renderFeed()}
-function newBattle(){let a=Math.floor(Math.random()*quotes.length),b=Math.floor(Math.random()*quotes.length);while(a===b)b=Math.floor(Math.random()*quotes.length);battle=[quotes[a],quotes[b]];document.getElementById("fighterA").textContent=battle[0].text;document.getElementById("fighterB").textContent=battle[1].text;showVotes()}
-function castVote(i){if(!battle.length)return;let id=battle[i].id;votes[id]=(votes[id]||0)+1;store("votes",votes);showVotes();refresh()}
-function showVotes(){document.getElementById("votesA").textContent="Votes: "+(votes[battle[0].id]||0);document.getElementById("votesB").textContent="Votes: "+(votes[battle[1].id]||0)}
-const challenges=["Write three things you are grateful for.","Learn something useful for 20 minutes.","Avoid one unnecessary distraction today.","Take one step toward your biggest goal.","Create a quote that inspires you."];
-function dailyChallenge(){let n=Math.floor(Date.now()/86400000)%challenges.length;document.getElementById("challengeTitle").textContent="CHALLENGE #"+(n+1);document.getElementById("challengeText").textContent=challenges[n];document.getElementById("challengeStatus").textContent=read("challengeDone","")===new Date().toDateString()?"Completed today!":"Not completed yet."}
-function completeChallenge(){store("challengeDone",new Date().toDateString());dailyChallenge()}
-function loadProfile(){document.getElementById("profileNameInput").value=profile.name;document.getElementById("profileBioInput").value=profile.bio;document.getElementById("profileDisplay").textContent=profile.name||"DON QUOTES MEMBER";document.getElementById("profileBioDisplay").textContent=profile.bio}
-function saveProfile(){profile={name:document.getElementById("profileNameInput").value.trim(),bio:document.getElementById("profileBioInput").value.trim()};store("profile",profile);loadProfile();alert("Profile saved")}
-function todayQuote(){let day=Math.floor(Date.now()/86400000);return quotes[day%quotes.length]}
-function saveDaily(){toggleSaved(todayQuote().id)}
-function copyDaily(){copy(todayQuote().text)}
-function posterDaily(){makePoster(todayQuote().id)}
-function makePoster(id){openPage("studio");document.getElementById("posterText").value=get(id)?.text||"";drawPoster()}
-function uploadBackground(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{uploaded=im;drawPoster()};im.src=r.result};r.readAsDataURL(f)}
-function drawPoster(){let c=document.getElementById("poster"),x=c.getContext("2d"),w=c.width,h=c.height,template=document.getElementById("posterTemplate").value;x.clearRect(0,0,w,h);if(uploaded){let z=Math.max(w/uploaded.width,h/uploaded.height);x.drawImage(uploaded,(w-uploaded.width*z)/2,(h-uploaded.height*z)/2,uploaded.width*z,uploaded.height*z)}else{let g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,template==="blue"?"#1b304b":template==="red"?"#542018":template==="green"?"#12382d":"#493313");g.addColorStop(1,"#050505");x.fillStyle=g;x.fillRect(0,0,w,h)}x.fillStyle="rgba(0,0,0,"+(document.getElementById("posterShade").value/100)+")";x.fillRect(0,0,w,h);x.strokeStyle="#e6bd68";x.lineWidth=4;x.strokeRect(45,45,w-90,h-90);let t=document.getElementById("posterText").value||"YOUR QUOTE",size=+document.getElementById("posterSize").value;x.font="bold "+size+"px Georgia";x.textAlign="center";x.textBaseline="middle";x.fillStyle=document.getElementById("posterColor").value;let words=t.split(/\s+/),lines=[],line="";for(let word of words){let test=line?line+" "+word:word;if(x.measureText(test).width>w-180&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);let lh=size*1.4,y=h/2-(lines.length-1)*lh/2;lines.forEach((l,i)=>x.fillText(l,w/2,y+i*lh,w-180));x.font="bold 30px Arial";x.fillStyle="#e6bd68";x.fillText(document.getElementById("posterSignature").value||"M DON B",w/2,h-110)}
-function downloadPoster(){drawPoster();let a=document.createElement("a");a.download="DON-QUOTES-VMAXIMUM.png";a.href=document.getElementById("poster").toDataURL("image/png");a.click()}
-async function sharePoster(){drawPoster();document.getElementById("poster").toBlob(async blob=>{let f=new File([blob],"don-quotes.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"DON QUOTES"})}catch(e){}}else downloadPoster()})}
-function toggleTheme(){document.body.classList.toggle("light");store("theme",document.body.classList.contains("light")?"light":"dark")}
-function refresh(){document.getElementById("countQuotes").textContent=all().length;document.getElementById("countSaved").textContent=saved.length;document.getElementById("countPosts").textContent=posts.length;document.getElementById("countViews").textContent=recent.length}
-function renderHome(){let q=todayQuote();document.getElementById("dailyCat").textContent=q.cat;document.getElementById("dailyText").textContent=q.text;document.getElementById("homeCategories").innerHTML=categories.map(c=>`<button onclick="openPage('explore');document.getElementById('filter').value='${c}';renderQuotes()">${c}</button>`).join("");document.getElementById("recentGrid").innerHTML=recent.map(get).filter(Boolean).slice(0,3).map(card).join("")||"No recent views yet."}
-function exportBackup(){let data={saved,custom,collections,notes,posts,votes,recent,profile};let b=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="DON-QUOTES-VMAXIMUM-BACKUP.json";a.click();URL.revokeObjectURL(a.href)}
-function restoreBackup(){let f=document.getElementById("backupFile").files[0];if(!f)return alert("Choose a backup file");let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);["saved","custom","collections","notes","posts","votes","recent","profile"].forEach(k=>{if(d[k]!==undefined)store(k,d[k])});alert("Backup restored. Reloading.");location.reload()}catch(e){alert("Invalid backup file")}};r.readAsText(f)}
-function saveLanguage(l){store("language",l);alert("Language preference saved. Full translation is not enabled yet.")}
-function resetApp(){if(confirm("Delete all VMAXIMUM data from this browser?")){Object.keys(localStorage).filter(k=>k.startsWith("DONVM_")).forEach(k=>localStorage.removeItem(k));location.reload()}}
-function init(){let opts=categories.map(c=>`<option>${c}</option>`).join("");document.getElementById("filter").innerHTML='<option value="">All categories</option>'+opts;document.getElementById("newCategory").innerHTML=opts;renderHome();dailyChallenge();newBattle();refresh();drawPoster();if(read("theme","dark")==="light")document.body.classList.add("light")}
-init();
-</script>
-</body>
-</html>
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2200)}
+function go(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="chat")renderChat();if(id==="inbox")renderInbox();if(id==="following")renderPeople();if(id==="profile")refreshProfile();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));
+function card(q){let liked=likes.includes(q.id),saved=bookmarks.includes(q.id);return `<article class="post"><div class="visual" style="background-image:url('${q.photo||q.image||''}')"><div class="tag">${esc(q.cat||"COMMUNITY")} · DON QUOTES</div><div class="words">“${esc(q.text)}”</div><div class="by">— ${esc(q.author||"DON")}</div></div><div class="postmeta"><div class="posttop"><img class="avatar" src="${esc(q.avatar||user.avatar)}"><div><b>${esc(q.author||"DON")}</b><small>${esc(q.kind||"Quote post")}</small></div></div><div class="posttools"><div><button class="${liked?'on':''}" onclick="like(${q.id})">♥ ${liked?'Liked':'Like'}</button><button onclick="bookmark(${q.id})">${saved?'★ Saved':'☆ Save'}</button></div><div class="righttools"><button onclick="share(${q.id})">↗ Share</button><button onclick="messageUser('${esc(q.author||"DON")}')">Message</button></div></div></div></article>`}
+function allPosts(){return [...posts,...quotes.slice(0,36).map(q=>({...q,kind:"Quote"}))]}
+function renderFeed(id,list){$(id).innerHTML=list.length?list.map(card).join(""):`<div class="empty">Nothing here yet. Be the first to post.</div>`}
+function renderHome(){renderFeed("homeFeed",allPosts().slice(0,9));renderStories()}
+function renderChips(){$("chips").innerHTML=CATS.map(c=>`<button class="chip ${c===category?'active':''}" onclick="pickCat('${c.replace(/'/g,"\\'")}')">${c}</button>`).join("")}
+function pickCat(c){category=c;renderChips();renderExplore()}
+function renderExplore(){let term=$("search").value.toLowerCase();let list=quotes.filter(q=>(category==="All"||q.cat===category)&&(`${q.text} ${q.cat}`).toLowerCase().includes(term));$("count").textContent=`${list.length} quotes`;renderFeed("exploreFeed",list.slice(0,120))}
+function like(id){likes=likes.includes(id)?likes.filter(x=>x!==id):[...likes,id];save("likes",likes);renderHome();renderExplore();renderProfileStats()}
+function bookmark(id){bookmarks=bookmarks.includes(id)?bookmarks.filter(x=>x!==id):[...bookmarks,id];save("bookmarks",bookmarks);renderHome();renderExplore();toast(bookmarks.includes(id)?"Saved":"Removed from saved")}
+function share(id){let q=allPosts().find(x=>x.id===id)||quotes.find(x=>x.id===id);let t=`“${q.text}” — ${q.author||"DON"}\nDON QUOTES`;if(navigator.share)navigator.share({title:"DON QUOTES",text:t}).catch(()=>{});else{navigator.clipboard?.writeText(t);toast("Quote copied")}}
+function renderStories(){let list=[{name:"Your story",avatar:user.avatar,own:true},...creators.map(x=>({name:x[0],avatar:`https://i.pravatar.cc/100?img=${x[2]}`})),...stories.map(x=>({name:x.author,avatar:x.avatar,story:x}))];$("storyStrip").innerHTML=list.map((s,i)=>`<button class="story ${s.own?'add':''}" onclick="${s.story?`viewStory(${s.story.id})`:s.own?`openCreate('story')`:`toast('Creator story preview')`}"><img src="${s.avatar}"><span>${esc(s.name)}</span></button>`).join("");$("storiesGrid").innerHTML=stories.length?stories.map(s=>card(s)).join(""):`<div class="empty">No community stories yet. Add the first one.</div>`}
+function openCreate(k){mode=k;$("createTitle").textContent=k==="reel"?"Upload quote reel":k==="story"?"Create a story":"Create a quote post";$("videoField").style.display=k==="reel"?"block":"none";$("createModal").classList.add("show")}
+function closeModal(id){$(id).classList.remove("show")}
+$("createCat").innerHTML=CATS.filter(x=>x!=="All").map(x=>`<option>${x}</option>`).join("");
+$("createForm").onsubmit=e=>{e.preventDefault();let text=$("createText").value.trim(),cat=$("createCat").value,photo=$("createPhoto").value.trim()||`https://loremflickr.com/1000/1250/${encodeURIComponent((photoTerms[cat]||["nature"])[0])}?lock=user${Date.now()}`,item={id:Date.now(),text,cat,author:user.name,avatar:user.avatar,photo,kind:mode};if(mode==="reel"){item.video=$("createVideo").value.trim();reelPosts.unshift(item);save("reels",reelPosts)}else if(mode==="story"){stories.unshift(item);save("stories",stories)}else{posts.unshift(item);save("posts",posts)}$("createForm").reset();closeModal("createModal");renderAll();toast("Published successfully")};
+function renderReels(){let list=[...reelPosts,...quotes.slice(10,22).map(q=>({...q,video:"",kind:"Quote reel"}))];$("reelGrid").innerHTML=list.map(r=>`<div class="reel" style="background-image:linear-gradient(#0002,#0007),url('${r.photo}')">${r.video?`<video src="${esc(r.video)}" controls playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>`:`<span class="play">▶</span>`}<div class="reeltext">${esc(r.text)}<div style="font:11px 'DM Sans';margin-top:12px">— ${esc(r.author||"DON")} · ♥ ${likes.includes(r.id)?1:0}</div></div></div>`).join("")}
+function renderPeople(){$("people").innerHTML=creators.map((p,i)=>`<div class="person"><img class="avatar" src="https://i.pravatar.cc/100?img=${p[2]}"><div class="grow"><b>${esc(p[0])}</b><small>${esc(p[1])}</small></div><button class="follow ${follows.includes(i)?'on':''}" onclick="follow(${i})">${follows.includes(i)?"Following":"Follow"}</button></div>`).join("");$("myFollowing").innerHTML=follows.length?follows.map(i=>`<div class="person"><img class="avatar" src="https://i.pravatar.cc/100?img=${creators[i][2]}"><div class="grow"><b>${esc(creators[i][0])}</b><small>${esc(creators[i][1])}</small></div><button class="follow" onclick="follow(${i})">Unfollow</button></div>`).join(""):`<p class="notice">You are not following anyone yet.</p>`;renderProfileStats()}
+function follow(i){follows=follows.includes(i)?follows.filter(x=>x!==i):[...follows,i];save("follows",follows);renderPeople();toast(follows.includes(i)?"Following "+creators[i][0]:"Unfollowed")}
+function renderChat(){let a=chats[room]||[];$("roomName").textContent="# "+room;$("chatMessages").innerHTML=a.length?a.map(m=>`<div class="bubble ${m.mine?'mine':''}">${esc(m.text)}<small>${esc(m.name)} · ${esc(m.time)}</small></div>`).join(""):`<div class="empty">Welcome to ${esc(room)}. Start the conversation.</div>`;$("chatMessages").scrollTop=$("chatMessages").scrollHeight}
+document.querySelectorAll(".room").forEach(x=>x.onclick=()=>{room=x.dataset.room;document.querySelectorAll(".room").forEach(y=>y.classList.toggle("active",y===x));renderChat()});
+$("chatForm").onsubmit=e=>{e.preventDefault();let t=$("chatInput").value.trim();if(!t)return;(chats[room]??=[]).push({text:t,name:user.name,time:new Date().toLocaleTimeString(),mine:true});save("chats",chats);$("chatInput").value="";renderChat()};
+function messageUser(name){dmTarget=name;go("inbox");renderInbox()}
+function renderInbox(){let names=[...new Set([...creators.map(x=>x[0]),...Object.keys(dms)])];$("inboxList").innerHTML=names.map(n=>`<div class="person" onclick="openDM('${esc(n)}')"><img class="avatar" src="https://i.pravatar.cc/100?u=${encodeURIComponent(n)}"><div class="grow"><b>${esc(n)}</b><small>Open conversation</small></div></div>`).join("");openDM(dmTarget)}
+function openDM(n){dmTarget=n;$("dmThread").innerHTML=`<b>Conversation with ${esc(n)}</b><div style="max-height:240px;overflow:auto;margin-top:10px">${(dms[n]||[]).map(m=>`<div class="bubble ${m.mine?'mine':''}">${esc(m.text)}<small>${esc(m.name)}</small></div>`).join("")}</div>`}
+$("dmForm").onsubmit=e=>{e.preventDefault();let t=$("dmInput").value.trim();if(!t)return;(dms[dmTarget]??=[]).push({text:t,name:user.name,mine:true});save("dms",dms);$("dmInput").value="";renderInbox()};
+function viewStory(id){let s=stories.find(x=>x.id===id);if(!s)return;$("storyView").innerHTML=`<div class="visual" style="height:65vh;background-image:url('${s.photo}')"><div class="words">${esc(s.text)}</div></div><p>${esc(s.author)}</p>`;$("storyModal").classList.add("show")}
+function openAuth(type){$("authTitle").textContent=type==="signup"?"Create account":"Log in";$("authModal").classList.add("show")}
+$("loginBtn").onclick=()=>openAuth("login");
+$("authForm").onsubmit=e=>{e.preventDefault();user={...user,name:$("authName").value.trim(),logged:true};save("user",user);closeModal("authModal");refreshProfile();toast("Signed in on this device")};
+function saveProfile(){user={...user,name:$("name").value.trim()||"Guest DON",avatar:$("avatarUrl").value.trim()||user.avatar};save("user",user);refreshProfile();toast("Profile saved")}
+function renderProfileStats(){$("postN").textContent=posts.length;$("followN").textContent=follows.length;$("saveN").textContent=bookmarks.length;$("likeN").textContent=likes.length}
+function refreshProfile(){$("myName").textContent=user.name;$("myAvatar").src=user.avatar;$("name").value=user.name;$("avatarUrl").value=user.avatar;$("accountState").textContent=user.logged?"Demo account · this device only":"Guest profile";$("loginBtn").textContent=user.logged?"Account":"Log in";renderProfileStats()}
+const dict={en:{home:"Home",explore:"Explore"},rw:{home:"Ahabanza",explore:"Shakisha"},sw:{home:"Mwanzo",explore:"Tafuta"},fr:{home:"Accueil",explore:"Explorer"},es:{home:"Inicio",explore:"Explorar"}};
+$("lang").onchange=()=>{let d=dict[$("lang").value];document.querySelector('[data-page="home"]').textContent=d.home;document.querySelector('[data-page="explore"]').textContent=d.explore;toast("Language changed")};
+$("theme").onclick=()=>{document.body.classList.toggle("light");save("light",document.body.classList.contains("light"))};
+if(load("light",false))document.body.classList.add("light");
+function renderAll(){renderHome();renderExplore();renderReels();renderPeople();renderInbox();refreshProfile()}
+renderChips();renderAll();
+</script></body></html>
